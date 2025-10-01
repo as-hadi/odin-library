@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Library</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="header">
+    <h1>My Library</h1>
+    <button id="newBookBtn">New Book</button>
+  </div>
+  
+  <!-- Form tambah buku -->
+  <form id="bookForm">
+    <div id="books">
+      <input type="text" id="title" placeholder="Title" required>
+      <input type="text" id="author" placeholder="Author" required>
+      <input type="number" id="pages" placeholder="Pages" required>
+    </div>
+    <div id="cek">
+      <label>
+        Read <input type="checkbox" id="read">
+      </label>
+    </div>
+    <button id="add" type="submit">Add Book</button>
+  </form>
+
+  <!-- Tempat list buku -->
+  <div id="library"></div>
+
+  <div id="overlay"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

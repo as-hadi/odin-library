@@ -1,0 +1,112 @@
+* {
+  margin: 0;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+body {
+  background-color: aquamarine;
+}
+
+#newBookBtn {
+  cursor: pointer;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background-color: black;
+  color: white;
+  font-weight: bold;
+}
+
+#add {
+  cursor: pointer;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background-color: aquamarine;
+  color: black;
+  font-weight: bold;
+}
+
+#newBookBtn:active {
+  background-color: gray;
+}
+
+#bookForm {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  padding: 30px 35px;
+  background-color: rgb(0, 0, 0);
+  width: 200px;
+  border-radius: 20px;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) translateY(-200%);
+  transition: all .3s ease;
+  opacity: 0;
+  z-index: 6;
+  pointer-events: none;
+  color: gray;
+}
+
+#bookForm.active {
+  transform: translate(-50%, -50%) translateY(0);
+  opacity: 1;
+  pointer-events: all;
+}
+
+#books {
+  display: flex;
+  flex-direction: column;
+}
+
+input, #cek {
+  padding: 6px;
+  margin: 8px 0;
+}
+
+.header, h1 {
+  text-align: center;
+  padding: 10px;
+}
+
+.book {
+  background-color: lightgoldenrodyellow;
+  padding: 30px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  box-shadow: 4px 4px 26px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.book > button {
+  padding: 8px;
+}
+
+#library {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 400px));
+  gap: 20px;
+  padding: 30px;
+}
+
+#overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(5px); /* blur background */
+  background-color: rgba(0, 0, 0, 0.2); /* semi-transparent */
+  opacity: 0;
+  pointer-events: none; /* biar nggak ganggu klik kalau hidden */
+  transition: opacity 0.5s ease;
+  z-index: 5; /* pastikan di bawah form tapi di atas konten */
+}
+#overlay.active {
+  opacity: 1;
+  pointer-events: all; /* bisa klik untuk tutup overlay */
+}
